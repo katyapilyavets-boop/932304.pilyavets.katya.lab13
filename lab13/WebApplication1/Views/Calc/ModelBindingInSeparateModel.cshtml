@@ -1,0 +1,21 @@
+@model WebApplication1.Models.CalculationModel
+
+@{
+    ViewData["Title"] = "ModelBindingInSeparateModel";
+}
+
+<h1>ModelBindingInSeparateModel</h1>
+
+<form method="post">
+    <div>
+        <input type="number" asp-for="Num1" required />
+        <select asp-for="Operation" required>
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+        </select>
+        <input type="number" asp-for="Num2" required />
+    </div>
+    <input type="submit" value="Submit" />
+</form>

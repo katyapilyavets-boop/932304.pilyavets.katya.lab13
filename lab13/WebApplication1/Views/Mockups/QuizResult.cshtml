@@ -1,0 +1,20 @@
+﻿@model List<WebApplication1.Models.QuizQuestion>
+
+@{
+    ViewData["Title"] = "Quiz results";
+    var correctAnswers = ViewBag.CorrectAnswers;
+    var totalQuestions = ViewBag.TotalQuestions;
+}
+
+<h1>Quiz results</h1>
+
+<p><strong>Right answers @correctAnswers out of @totalQuestions</strong></p>
+
+@for (int i = 0; i < Model.Count; i++)
+{
+    var question = Model[i];
+    var isCorrect = question.IsCorrect;
+    var answerText = question.UserAnswer?.ToString() ?? "No answer";
+
+    <p>@(i + 1). @question.QuestionText @answerText</p>
+}
